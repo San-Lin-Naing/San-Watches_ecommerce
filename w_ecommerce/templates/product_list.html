@@ -1,0 +1,186 @@
+{% extends 'layouts/base.html' %}
+{% load humanize %}
+
+{% block body %}
+
+<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+
+        <div>
+            <h2 class="text-3xl font-bold text-gray-900">Products</h2>
+            <p class="mt-2 text-sm text-gray-500">Manage your store products.</p>
+        </div>
+
+        <a href="{% url 'product_create' %}"
+            class="rounded-xl bg-amber-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-950">
+            + Product Create
+        </a>
+
+    </div>
+
+    <form method="GET"
+    class="mb-8 mt-4 rounded-full border border-gray-200 bg-orange-50 p-2 shadow-sm">
+
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+
+        <!-- Search Input -->
+        <div class="relative flex-1">
+
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 text-gray-400"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor">
+
+                    <path stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
+                </svg>
+            </div>
+
+            <input
+                type="search"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search by product name, description or category or price..."
+                class="w-full rounded-full border border-gray-300 bg-gray-50 py-3 pl-12 pr-4 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-50"
+            >
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-2">
+
+            <button
+                type="submit"
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-700 to-amber-800 px-16 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-950 active:scale-95 sm:flex-none hover:from-emerald-500 hover:to-amber-700">
+
+                <span> Search </span>
+
+            </button>
+
+            {% if search %}
+            <a
+                href="{% url 'product_list' %}"
+                class="inline-flex items-center justify-center rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-600 transition hover:bg-gray-100">
+
+                Clear
+
+            </a>
+            {% endif %}
+
+        </div>
+
+    </div>  
+
+</form>
+
+ <!-- Search Information -->
+    {% if search %}
+    <div class="mb-5 ml-5 border-t border-gray-100 pt-4">
+
+        <p class="text-sm text-gray-500">
+            Search results for:
+            <span class="font-semibold text-indigo-600">
+                "{{ search }}"
+            </span>
+        </p>
+
+    </div>
+    {% endif %}
+
+
+    <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-left">
+
+                <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
+
+                    <tr>
+                        <th class="px-5 py-4 font-semibold">#</th>
+                        <th class="px-5 py-4 font-semibold">Title</th>
+                        <th class="px-5 py-4 font-semibold">Price</th>
+                        <th class="px-5 py-4 font-semibold">Category</th>
+                        <th class="px-5 py-4 font-semibold">Qty</th>
+                        <th class="px-5 py-4 font-semibold">Date</th>
+                        <th class="px-5 py-4 text-right font-semibold">Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody class="divide-y divide-gray-100">
+
+                    {% for item in products %}
+
+                    <tr class="transition hover:bg-gray-50">
+
+                        <td class="whitespace-nowrap px-5 py-5 text-sm text-gray-500">
+                            {{ forloop.counter|ordinal }}
+                        </td>
+
+                        <td class="whitespace-nowrap px-5 py-5 font-semibold text-gray-800">
+                            {{item.title}}
+                        </td>
+
+                        <td class="whitespace-nowrap px-5 py-5 font-semibold text-indigo-700">
+                            $ {{item.price|intcomma}}
+                        </td>
+
+                        <td class="whitespace-nowrap px-5 py-5 text-sm text-gray-600">
+                            {{item.category}}
+                        </td>
+
+                        <td class="whitespace-nowrap px-5 py-5 text-sm text-gray-600">
+                            {{item.qty}}
+                        </td>
+
+                        <td class="whitespace-nowrap px-5 py-5 text-sm text-gray-500">
+                            {{item.created_at|naturaltime}}
+                        </td>
+
+                        <td class="whitespace-nowrap px-5 py-5 text-right">
+
+                            <div class="flex justify-end gap-2">
+
+                                <a href="{%url 'product_update' item.id %}"
+                                    class="rounded-lg bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-700 transition hover:bg-amber-100">
+                                    Update
+                                </a>
+
+                                <a href="{% url 'product_delete' item.id %}"
+                                    class="rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-100">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="px-6 py-12 text-center text-gray-500">
+                            No products found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+{% load tailwind_tags %}
+{% load pwa %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SanWatches_ecommerce</title>
+
+    {% progressive_web_app_meta %}
+    {% tailwind_css %}
+
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+
+<body class="min-h-screen bg-gray-50 text-gray-800">
+
+    {% include 'layouts/header.html' %}
+
+    <!-- Django Messages / Toast -->
+    <div class="fixed right-4 top-24 z-[100] flex w-full max-w-sm flex-col gap-3 sm:right-6">
+
+        {% if messages %}
+        {% for mes in messages %}
+
+        <div class="toast-message flex items-center justify-between gap-3 rounded-xl px-5 py-4 text-sm font-medium text-white shadow-lg transition-all duration-300
+            {% if mes.tags == 'success' %}
+                bg-green-600
+            {% elif mes.tags == 'error' %}
+                bg-red-600
+            {% elif mes.tags == 'warning' %}
+                bg-amber-500
+            {% else %}
+                bg-indigo-600
+            {% endif %}"
+            role="alert">
+
+            <div class="flex items-center gap-3">
+                {% if mes.tags == 'success' %}
+                <span class="text-lg">✓</span>
+                {% elif mes.tags == 'error' %}
+                <span class="text-lg">!</span>
+                {% elif mes.tags == 'warning' %}
+                <span class="text-lg">⚠</span>
+                {% else %}
+                <span class="text-lg">i</span>
+                {% endif %}
+
+                <span>{{mes}}</span>
+            </div>
+
+            <button type="button"
+                class="toast-close shrink-0 text-xl leading-none text-white/80 transition hover:text-white"
+                aria-label="Close">
+                &times;
+            </button>
+
+        </div>
+
+        {% endfor %}
+        {% endif %}
+
+    </div>
+
+    <!-- Main Content -->
+    <main class="min-h-[70vh]">
+
+        {% block body %} {% endblock %}
+
+    </main>
+
+    {% include 'layouts/footer.html' %}
+
+
+    <!-- Toast JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const toasts = document.querySelectorAll(".toast-message");
+
+            toasts.forEach(function (toast) {
+
+                const closeButton = toast.querySelector(".toast-close");
+
+                function closeToast() {
+                    toast.classList.add("opacity-0", "translate-x-5");
+
+                    setTimeout(function () {
+                        toast.remove();
+                    }, 300);
+                }
+
+                closeButton.addEventListener("click", closeToast);
+
+                setTimeout(closeToast, 4000);
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

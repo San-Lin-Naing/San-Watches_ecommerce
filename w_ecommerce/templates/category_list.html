@@ -1,0 +1,106 @@
+{% extends 'layouts/base.html' %}
+
+{% block body %}
+
+<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+
+        <div>
+            <h2 class="text-3xl font-bold text-gray-900">Categories</h2>
+            <p class="mt-2 text-sm text-gray-500">Manage your product categories.</p>
+        </div>
+
+        {% if perms.categories.add_categorymodel %}
+
+        <a href="{% url 'category_create' %}"
+            class="rounded-xl bg-amber-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-950">
+            + Category Create
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-left">
+
+                <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
+                    <tr>
+                        <th class="px-6 py-4 font-semibold">#</th>
+                        <th class="px-6 py-4 font-semibold">Name</th>
+                        <th class="px-6 py-4 font-semibold">Date</th>
+                        <th class="px-6 py-4 text-right font-semibold">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-gray-100">
+
+                    {% for category in cat %}
+
+                    <tr class="transition hover:bg-gray-50">
+
+                        <td class="px-6 py-5 text-sm text-gray-500">
+                            {{forloop.counter}}
+                        </td>
+
+                        <td class="px-6 py-5 font-semibold text-gray-800">
+                            {{category.name}}
+                        </td>
+
+                        <td class="whitespace-nowrap px-6 py-5 text-sm text-gray-500">
+                            {{category.created_at}}
+                        </td>
+
+                        <td class="whitespace-nowrap px-6 py-5 text-right">
+
+                            <div class="flex justify-end gap-2">
+
+                                {% if perms.categories.change_categorymodel %}
+
+                                <a href="{% url 'category_update' category.id %}"
+                                    class="rounded-lg bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-700 transition hover:bg-amber-100">
+                                    Update
+                                </a>
+
+                                {% endif %}
+
+                                {% if perms.categories.delete_categorymodel %}
+
+                                <a href="{% url 'category_delete' category.id %}"
+                                    class="rounded-lg bg-red-50 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-100">
+                                    Delete
+                                </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="px-6 py-12 text-center text-gray-500">
+                            No categories found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
